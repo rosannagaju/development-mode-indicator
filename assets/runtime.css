@@ -1,4 +1,4 @@
-.dmi-admin-bar__icon {
+.dmidt-admin-bar__icon {
 	display: inline-block;
 	margin-right: 5px;
 	vertical-align: middle;
@@ -6,17 +6,17 @@
 	line-height: 1;
 }
 
-#wpadminbar #wp-admin-bar-dmi-admin-bar > .ab-item {
-	color: var(--dmi-admin-text);
-	background: var(--dmi-admin-bg);
+#wpadminbar #wp-admin-bar-dmidt-admin-bar > .ab-item {
+	color: var(--dmidt-admin-text);
+	background: var(--dmidt-admin-bg);
 }
 
-#wpadminbar #wp-admin-bar-dmi-admin-bar:hover > .ab-item,
-#wpadminbar #wp-admin-bar-dmi-admin-bar:focus > .ab-item {
+#wpadminbar #wp-admin-bar-dmidt-admin-bar:hover > .ab-item,
+#wpadminbar #wp-admin-bar-dmidt-admin-bar:focus > .ab-item {
 	filter: brightness(0.92);
 }
 
-.dmi-watermark {
+.dmidt-watermark {
 	position: fixed;
 	z-index: 2147483000;
 	display: flex;
@@ -25,10 +25,10 @@
 	gap: 4px;
 	max-width: 80vw;
 	padding: 10px 14px;
-	color: var(--dmi-watermark-color);
-	background: var(--dmi-watermark-bg);
-	opacity: var(--dmi-watermark-opacity);
-	font-size: var(--dmi-watermark-size);
+	color: var(--dmidt-watermark-color);
+	background: var(--dmidt-watermark-bg);
+	opacity: var(--dmidt-watermark-opacity);
+	font-size: var(--dmidt-watermark-size);
 	font-weight: 800;
 	line-height: 1;
 	letter-spacing: 0.08em;
@@ -37,7 +37,7 @@
 	text-transform: uppercase;
 }
 
-.dmi-watermark span {
+.dmidt-watermark span {
 	display: block;
 	max-width: 420px;
 	font-size: 12px;
@@ -47,44 +47,34 @@
 	text-transform: none;
 }
 
-.dmi-bottom-border {
+.dmidt-bottom-border {
 	position: fixed;
 	z-index: 2147483000;
-	background: repeating-linear-gradient(135deg, var(--dmi-border-primary) 0, var(--dmi-border-primary) calc(var(--dmi-border-pattern) / 2), var(--dmi-border-secondary) calc(var(--dmi-border-pattern) / 2), var(--dmi-border-secondary) var(--dmi-border-pattern));
+	background: repeating-linear-gradient(135deg, var(--dmidt-border-primary) 0, var(--dmidt-border-primary) calc(var(--dmidt-border-pattern) / 2), var(--dmidt-border-secondary) calc(var(--dmidt-border-pattern) / 2), var(--dmidt-border-secondary) var(--dmidt-border-pattern));
 }
 
-.dmi-bottom-border--top,
-.dmi-bottom-border--bottom {
+.dmidt-bottom-border--top,
+.dmidt-bottom-border--bottom {
 	right: 0;
 	left: 0;
-	height: var(--dmi-border-height);
+	height: var(--dmidt-border-height);
 }
 
-.dmi-bottom-border--top {
-	top: 0;
-}
+.dmidt-bottom-border--top { top: 0; }
+.dmidt-bottom-border--bottom { bottom: 0; }
 
-.dmi-bottom-border--bottom {
-	bottom: 0;
-}
-
-.dmi-bottom-border--left,
-.dmi-bottom-border--right {
+.dmidt-bottom-border--left,
+.dmidt-bottom-border--right {
 	top: 0;
 	bottom: 0;
-	width: var(--dmi-border-height);
-	background: repeating-linear-gradient(0deg, var(--dmi-border-primary) 0, var(--dmi-border-primary) calc(var(--dmi-border-pattern) / 2), var(--dmi-border-secondary) calc(var(--dmi-border-pattern) / 2), var(--dmi-border-secondary) var(--dmi-border-pattern));
+	width: var(--dmidt-border-height);
+	background: repeating-linear-gradient(0deg, var(--dmidt-border-primary) 0, var(--dmidt-border-primary) calc(var(--dmidt-border-pattern) / 2), var(--dmidt-border-secondary) calc(var(--dmidt-border-pattern) / 2), var(--dmidt-border-secondary) var(--dmidt-border-pattern));
 }
 
-.dmi-bottom-border--left {
-	left: 0;
-}
+.dmidt-bottom-border--left { left: 0; }
+.dmidt-bottom-border--right { right: 0; }
 
-.dmi-bottom-border--right {
-	right: 0;
-}
-
-.dmi-bottom-border__message {
+.dmidt-bottom-border__message {
 	position: absolute;
 	max-width: min(420px, calc(100vw - 28px));
 	padding: 8px 10px;
@@ -98,27 +88,27 @@
 	transition: opacity 0.15s ease;
 }
 
-.dmi-bottom-border--top .dmi-bottom-border__message {
+.dmidt-bottom-border--top .dmidt-bottom-border__message {
 	top: calc(100% + 8px);
 	right: 14px;
 }
 
-.dmi-bottom-border--bottom .dmi-bottom-border__message {
+.dmidt-bottom-border--bottom .dmidt-bottom-border__message {
 	right: 14px;
 	bottom: calc(100% + 8px);
 }
 
-.dmi-bottom-border--left .dmi-bottom-border__message {
+.dmidt-bottom-border--left .dmidt-bottom-border__message {
 	top: 14px;
 	left: calc(100% + 8px);
 }
 
-.dmi-bottom-border--right .dmi-bottom-border__message {
+.dmidt-bottom-border--right .dmidt-bottom-border__message {
 	top: 14px;
 	right: calc(100% + 8px);
 }
 
-.dmi-bottom-border:hover .dmi-bottom-border__message,
-.dmi-bottom-border:focus .dmi-bottom-border__message {
+.dmidt-bottom-border:hover .dmidt-bottom-border__message,
+.dmidt-bottom-border:focus .dmidt-bottom-border__message {
 	opacity: 1;
 }

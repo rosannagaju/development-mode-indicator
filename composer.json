@@ -17,5 +17,9 @@
         "allow-plugins": {
             "dealerdirect/phpcodesniffer-composer-installer": true
         }
+    },
+    "scripts": {
+        "lint:php": "phpcs --standard=phpcs.xml.dist",
+        "format:php": "phpcbf --standard=phpcs.xml.dist"
     }
 }

@@ -1,8 +1,8 @@
 import { createRoot } from '@wordpress/element';
 import App from './App';
-import './styles/admin.scss';
+import './styles/dmidt-admin.scss';
 
-const root = document.getElementById( 'dmi-admin-app' );
+const root = document.getElementById( 'dmidt-admin-app' );
 
 if ( root ) {
 	createRoot( root ).render( <App /> );

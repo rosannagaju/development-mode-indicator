@@ -118,26 +118,26 @@ const updateNested = (settings, section, key, value) => {
 
 const DisplayCard = ({ display, selected, onSelect, settings }) => {
 	return (
-		<button className={`dmi-display-card${selected ? ' is-selected' : ''}`} onClick={onSelect} type='button' aria-pressed={selected}>
+		<button className={`dmidt-display-card${selected ? ' is-selected' : ''}`} onClick={onSelect} type='button' aria-pressed={selected}>
 			<Flex align='center' justify='space-between'>
 				<FlexItem>
 					<strong>{display.title}</strong>
 				</FlexItem>
 				{selected && (
 					<FlexItem>
-						<span className='dmi-check'>
+						<span className='dmidt-check'>
 							<span className='screen-reader-text'>{__('Selected', 'development-mode-indicator')}</span>✓
 						</span>
 					</FlexItem>
 				)}
 			</Flex>
 			<div
-				className={`dmi-mini-preview dmi-mini-preview--${display.id}`}
+				className={`dmidt-mini-preview dmidt-mini-preview--${display.id}`}
 				style={
 					display.id === 'border'
 						? {
-								'--dmi-mini-primary': settings.border.primaryColor,
-								'--dmi-mini-secondary': settings.border.secondaryColor,
+								'--dmidt-mini-primary': settings.border.primaryColor,
+								'--dmidt-mini-secondary': settings.border.secondaryColor,
 						  }
 						: undefined
 				}
@@ -161,26 +161,26 @@ const DisplayCard = ({ display, selected, onSelect, settings }) => {
 const Preview = ({ settings }) => {
 	const label = modeLabel(settings);
 	return (
-		<div className='dmi-preview' aria-label={__('Live indicator preview', 'development-mode-indicator')}>
-			<div className='dmi-preview__chrome'>
+		<div className='dmidt-preview' aria-label={__('Live indicator preview', 'development-mode-indicator')}>
+			<div className='dmidt-preview__chrome'>
 				<span /> <span /> <span /> <strong>{__('Example Website', 'development-mode-indicator')}</strong>
 			</div>
-			<div className='dmi-preview__content'>
-				<span className='dmi-preview__eyebrow'>{__('Live preview', 'development-mode-indicator')}</span>
+			<div className='dmidt-preview__content'>
+				<span className='dmidt-preview__eyebrow'>{__('Live preview', 'development-mode-indicator')}</span>
 				<h3>{__('A calm place to build.', 'development-mode-indicator')}</h3>
 				<p>{__('Your indicator appears on top of the site without changing its content.', 'development-mode-indicator')}</p>
 			</div>
 			{settings.enabled &&
 				(settings.displayType === 'admin_bar' ||
 					(settings.displayType === 'watermark' && settings.watermark.backendDisplay === 'admin_bar')) && (
-					<div className='dmi-preview__admin-bar'>
+					<div className='dmidt-preview__admin-bar'>
 						<span>{label}</span>
 						<small>{settings.message}</small>
 					</div>
 				)}
 			{settings.enabled && settings.displayType === 'watermark' && (
 				<div
-					className='dmi-preview__watermark'
+					className='dmidt-preview__watermark'
 					style={{
 						color: settings.watermark.textColor,
 						opacity: settings.watermark.opacity,
@@ -193,11 +193,11 @@ const Preview = ({ settings }) => {
 			)}
 			{settings.enabled && settings.displayType === 'border' && (
 				<div
-					className={`dmi-preview__border dmi-preview__border--${settings.border.position}`}
+					className={`dmidt-preview__border dmidt-preview__border--${settings.border.position}`}
 					style={{
-						'--dmi-preview-primary': settings.border.primaryColor,
-						'--dmi-preview-secondary': settings.border.secondaryColor,
-						'--dmi-preview-size': `${settings.border.height * 1.5}px`,
+						'--dmidt-preview-primary': settings.border.primaryColor,
+						'--dmidt-preview-secondary': settings.border.secondaryColor,
+						'--dmidt-preview-size': `${settings.border.height * 1.5}px`,
 					}}
 				>
 					<span>{settings.message}</span>
@@ -211,12 +211,12 @@ const ColorSetting = ({ label, value, onChange }) => {
 	const [isOpen, setIsOpen] = useState(false);
 
 	return (
-		<div className='dmi-color-setting'>
-			<div className='dmi-color-setting__row'>
-				<div className='dmi-color-setting__field'>
+		<div className='dmidt-color-setting'>
+			<div className='dmidt-color-setting__row'>
+				<div className='dmidt-color-setting__field'>
 					<TextControl label={label} value={value} onChange={onChange} />
 				</div>
-				<Button className='dmi-color-setting__button' variant='secondary' isSmall onClick={() => setIsOpen((current) => !current)}>
+				<Button className='dmidt-color-setting__button' variant='secondary' isSmall onClick={() => setIsOpen((current) => !current)}>
 					{isOpen ? __('Hide color', 'development-mode-indicator') : __('Choose color', 'development-mode-indicator')}
 				</Button>
 			</div>
@@ -234,7 +234,7 @@ const App = () => {
 	const [notice, setNotice] = useState(null);
 
 	useEffect(() => {
-		apiFetch({ path: '/development-mode-indicator/v1/settings' })
+		apiFetch({ path: '/dmidt/v1/settings' })
 			.then((response) => setSettings(mergeSettings(response)))
 			.catch(() =>
 				setNotice({
@@ -260,7 +260,7 @@ const App = () => {
 	const save = () => {
 		setSaving(true);
 		apiFetch({
-			path: '/development-mode-indicator/v1/settings',
+			path: '/dmidt/v1/settings',
 			method: 'POST',
 			data: { settings },
 		})
@@ -284,17 +284,17 @@ const App = () => {
 
 	if (loading) {
 		return (
-			<div className='dmi-loading'>
+			<div className='dmidt-loading'>
 				<Spinner /> {__('Loading Development Mode...', 'development-mode-indicator')}
 			</div>
 		);
 	}
 
 	return (
-		<div className='dmi-shell'>
-			<header className='dmi-hero'>
+		<div className='dmidt-shell'>
+			<header className='dmidt-hero'>
 				<div>
-					<span className='dmi-kicker'>{__('Website environment', 'development-mode-indicator')}</span>
+					<span className='dmidt-kicker'>{__('Website environment', 'development-mode-indicator')}</span>
 					<h1>{__('Development Mode', 'development-mode-indicator')}</h1>
 					<p>{__('Make the current environment impossible to mistake for production.', 'development-mode-indicator')}</p>
 				</div>
@@ -309,11 +309,11 @@ const App = () => {
 					{notice.text}
 				</Notice>
 			)}
-			<main className='dmi-layout'>
-				<section className='dmi-column dmi-column--main'>
+			<main className='dmidt-layout'>
+				<section className='dmidt-column dmidt-column--main'>
 					<Card>
 						<CardBody>
-							<span className='dmi-section-label'>{__('Configuration', 'development-mode-indicator')}</span>
+							<span className='dmidt-section-label'>{__('Configuration', 'development-mode-indicator')}</span>
 							<h2>{__('Describe this environment', 'development-mode-indicator')}</h2>
 							<SelectControl
 								label={__('Development mode', 'development-mode-indicator')}
@@ -368,18 +368,18 @@ const App = () => {
 					</Card>
 					<Card>
 						<CardBody>
-							<span className='dmi-section-label'>{__('Live preview', 'development-mode-indicator')}</span>
+							<span className='dmidt-section-label'>{__('Live preview', 'development-mode-indicator')}</span>
 							<h2>{__('See it in context', 'development-mode-indicator')}</h2>
 							<Preview settings={settings} />
 						</CardBody>
 					</Card>
 				</section>
-				<aside className='dmi-column dmi-column--side'>
+				<aside className='dmidt-column dmidt-column--side'>
 					<Card>
 						<CardBody>
-							<span className='dmi-section-label'>{__('Display method', 'development-mode-indicator')}</span>
+							<span className='dmidt-section-label'>{__('Display method', 'development-mode-indicator')}</span>
 							<h2>{__('Choose a signal', 'development-mode-indicator')}</h2>
-							<div className='dmi-display-list'>
+							<div className='dmidt-display-list'>
 								{displays.map((display) => (
 									<DisplayCard
 										key={display.id}
@@ -394,7 +394,7 @@ const App = () => {
 					</Card>
 					<Card>
 						<CardBody>
-							<span className='dmi-section-label'>{__('Fine tune', 'development-mode-indicator')}</span>
+							<span className='dmidt-section-label'>{__('Fine tune', 'development-mode-indicator')}</span>
 							<h2>{__('Display settings', 'development-mode-indicator')}</h2>
 							{settings.displayType === 'admin_bar' && (
 								<>
@@ -502,7 +502,7 @@ const App = () => {
 					</Card>
 				</aside>
 			</main>
-			<div className='dmi-footer'>
+			<div className='dmidt-footer'>
 				<span>
 					{settings.enabled
 						? __('Your changes are ready to publish.', 'development-mode-indicator')

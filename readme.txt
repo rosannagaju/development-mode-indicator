@@ -1,4 +1,4 @@
-=== Development Mode Indicator ===
+=== Development Mode Indicator - A Developer Tool ===
 Contributors: roshnaga
 Tags: development, staging, testing, maintenance, developer tools
 Requires at least: 6.4

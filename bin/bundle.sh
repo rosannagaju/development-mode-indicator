@@ -13,8 +13,12 @@ rm -rf dist
 mkdir -p "$BUILD_DIR"
 
 cp "${SLUG}.php" readme.txt "$BUILD_DIR/"
-cp -R languages "$BUILD_DIR/"
-rm -f "$BUILD_DIR"/languages/*.pot
+cp uninstall.php "$BUILD_DIR/"
+cp -R assets build includes src "$BUILD_DIR/"
+
+if [[ -d languages ]]; then
+	cp -R languages "$BUILD_DIR/"
+fi
 
 (cd dist && zip -rq "$ZIP_NAME" "$SLUG")
 rm -rf "$BUILD_DIR"

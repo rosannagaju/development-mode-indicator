@@ -3,3 +3,4 @@ package-lock.json
 /vendor/
 .DS_Store
 composer.lock
+/dist/
