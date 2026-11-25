@@ -21,7 +21,7 @@ import { check, code, desktop, megaphone } from '@wordpress/icons';
 // Default values keep the plugin usable on first install and provide a fallback
 // shape when older saved settings are merged in from the REST API.
 const defaults = {
-	enabled: true,
+	enabled: false,
 	mode: 'development',
 	customMode: '',
 	message: __(
@@ -37,17 +37,18 @@ const defaults = {
 	watermark: {
 		position: 'center',
 		backendDisplay: 'watermark',
+		adminBarBackgroundColor: '#d63638',
 		adminBarTextColor: '#ffffff',
 		opacity: 0.15,
 		rotation: -20,
 		fontSize: 48,
 		textColor: '#d63638',
-		background: '',
+		background: '#000000',
 	},
 	border: {
 		position: 'bottom',
 		primaryColor: '#d63638',
-		secondaryColor: '#ffffff',
+		secondaryColor: '#000000',
 		height: 8,
 		patternSize: 20,
 	},
@@ -207,11 +208,27 @@ const DisplayCard = ( { display, selected, onSelect, settings } ) => {
 				{ display.id === 'admin_bar' && (
 					<>
 						<span>WP Admin</span>
-						<b>{ modeLabel( settings ) }</b>
+						<b
+							style={ {
+								color: settings.adminBar.textColor,
+								backgroundColor:
+									settings.adminBar.backgroundColor,
+							} }
+						>
+							{ modeLabel( settings ) }
+						</b>
 					</>
 				) }
 				{ display.id === 'watermark' && (
-					<b>{ modeLabel( settings ) }</b>
+					<b
+						style={ {
+							color: settings.watermark.textColor,
+							backgroundColor:
+								settings.watermark.background || 'transparent',
+						} }
+					>
+						{ modeLabel( settings ) }
+					</b>
 				) }
 				{ display.id === 'border' && <span /> }
 			</div>
@@ -261,7 +278,21 @@ const Preview = ( { settings } ) => {
 						settings.watermark.backendDisplay ===
 							'admin_bar' ) ) && (
 					<div className="dmidt-preview__admin-bar">
-						<span>{ label }</span>
+						<span
+							style={ {
+								color:
+									settings.displayType === 'watermark'
+										? settings.watermark.adminBarTextColor
+										: settings.adminBar.textColor,
+								backgroundColor:
+									settings.displayType === 'watermark'
+										? settings.watermark
+												.adminBarBackgroundColor
+										: settings.adminBar.backgroundColor,
+							} }
+						>
+							{ label }
+						</span>
 						<small>{ settings.message }</small>
 					</div>
 				) }
@@ -270,6 +301,8 @@ const Preview = ( { settings } ) => {
 					className="dmidt-preview__watermark"
 					style={ {
 						color: settings.watermark.textColor,
+						background:
+							settings.watermark.background || 'transparent',
 						opacity: settings.watermark.opacity,
 						fontSize: `${ settings.watermark.fontSize / 2 }px`,
 						transform: `rotate(${ settings.watermark.rotation }deg)`,
@@ -440,15 +473,48 @@ const App = () => {
 						) }
 					</p>
 				</div>
+			</header>
+			<section
+				className={ `dmidt-enable-panel ${
+					settings.enabled ? 'is-enabled' : 'is-disabled'
+				}` }
+				aria-live="polite"
+				aria-atomic="true"
+			>
+				<span className="dmidt-enable-panel__dot" aria-hidden="true" />
+				<div className="dmidt-enable-panel__copy">
+					<strong>
+						{ settings.enabled
+							? __(
+									'Indicator is on',
+									'development-mode-indicator'
+							  )
+							: __(
+									'Indicator is off',
+									'development-mode-indicator'
+							  ) }
+					</strong>
+					<p>
+						{ settings.enabled
+							? __(
+									'Your selected indicator will appear on your site after you save.',
+									'development-mode-indicator'
+							  )
+							: __(
+									'Your site is not displaying an indicator. Turn it on and save to make it visible.',
+									'development-mode-indicator'
+							  ) }
+					</p>
+				</div>
 				<ToggleControl
 					label={ __(
-						'Indicator enabled',
+						'Enable indicator',
 						'development-mode-indicator'
 					) }
 					checked={ settings.enabled }
 					onChange={ ( enabled ) => set( { ...settings, enabled } ) }
 				/>
-			</header>
+			</section>
 			{ notice && (
 				<Notice
 					status={ notice.status }
@@ -830,6 +896,23 @@ const App = () => {
 													settings,
 													'watermark',
 													'textColor',
+													value
+												)
+											)
+										}
+									/>
+									<ColorSetting
+										label={ __(
+											'Background color',
+											'development-mode-indicator'
+										) }
+										value={ settings.watermark.background }
+										onChange={ ( value ) =>
+											set(
+												updateNested(
+													settings,
+													'watermark',
+													'background',
 													value
 												)
 											)

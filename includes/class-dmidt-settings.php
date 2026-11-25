@@ -11,7 +11,7 @@ class DMIDT_Settings {
 
 	public static function defaults() {
 		return array(
-			'enabled'     => true,
+			'enabled'     => false,
 			'mode'        => 'development',
 			'customMode'  => '',
 			'message'     => 'This website is currently under development.',
@@ -30,12 +30,12 @@ class DMIDT_Settings {
 				'rotation'                => -20,
 				'fontSize'                => 48,
 				'textColor'               => '#d63638',
-				'background'              => '',
+				'background'              => '#000000',
 			),
 			'border'      => array(
 				'position'       => 'bottom',
 				'primaryColor'   => '#d63638',
-				'secondaryColor' => '#ffffff',
+				'secondaryColor' => '#000000',
 				'height'         => 8,
 				'patternSize'    => 20,
 			),
@@ -169,11 +169,11 @@ class DMIDT_Settings {
 			return sanitize_text_field( is_scalar( $input ) ? (string) $input : $fallback );
 		};
 		$sanitize_color          = static function ( $input, $fallback ) {
-			if ( ! is_string( $input ) ) {
+			if ( ! is_string( $input ) || '' === trim( $input ) ) {
 				return $fallback;
 			}
 
-			$sanitized = sanitize_hex_color( $input );
+			$sanitized = sanitize_hex_color( trim( $input ) );
 			return false !== $sanitized ? $sanitized : $fallback;
 		};
 		$sanitize_number         = static function ( $input, $fallback ) {
@@ -182,7 +182,9 @@ class DMIDT_Settings {
 		$sanitize_integer        = static function ( $input, $fallback ) {
 			return is_scalar( $input ) && is_numeric( $input ) ? (int) $input : $fallback;
 		};
-		$settings['enabled']     = ! empty( $value['enabled'] );
+		$settings['enabled']     = array_key_exists( 'enabled', $value )
+			? ! empty( $value['enabled'] )
+			: $defaults['enabled'];
 		$settings['mode']        = in_array( $value['mode'] ?? '', $modes, true ) ? $value['mode'] : $defaults['mode'];
 		$settings['customMode']  = $sanitize_text( $value['customMode'] ?? '' );
 		$message                 = $value['message'] ?? $defaults['message'];
@@ -209,7 +211,7 @@ class DMIDT_Settings {
 		$settings['watermark']['rotation']                = min( 45, max( -45, $sanitize_integer( $watermark['rotation'] ?? null, $defaults['watermark']['rotation'] ) ) );
 		$settings['watermark']['fontSize']                = min( 120, max( 16, $sanitize_integer( $watermark['fontSize'] ?? null, $defaults['watermark']['fontSize'] ) ) );
 		$settings['watermark']['textColor']               = $sanitize_color( $watermark['textColor'] ?? '', $defaults['watermark']['textColor'] );
-		$settings['watermark']['background']              = $sanitize_color( $watermark['background'] ?? '', '' );
+		$settings['watermark']['background']              = $sanitize_color( $watermark['background'] ?? '', $defaults['watermark']['background'] );
 
 		$border                               = is_array( $value['border'] ?? null ) ? $value['border'] : array();
 		$border_positions                     = array( 'top', 'left', 'right', 'bottom' );
