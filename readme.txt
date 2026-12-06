@@ -18,6 +18,12 @@ Development Mode Indicator gives developers a small, focused settings screen for
 
 Choose an Admin Bar indicator, a fixed watermark, or a striped bottom border. The React settings screen includes a live preview and display-specific controls. Indicators can run on the frontend and in WordPress admin screens, and disabling the indicator does not remove saved settings.
 
+== Screenshots ==
+
+1. Configure the environment, enable the indicator, and choose a display method.
+2. Adjust the watermark position, opacity, text, and background colors with a live preview.
+3. Configure the border position, size, and colors with a live preview.
+
 == Installation ==
 
 1. Upload the `development-mode-indicator` folder to `wp-content/plugins/` or upload a ZIP in Plugins > Add New > Upload Plugin.

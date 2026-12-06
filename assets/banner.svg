@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1544" height="500" viewBox="0 0 1544 500">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1544" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17212b"/>
+      <stop offset="1" stop-color="#263b4b"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ff756c"/>
+      <stop offset="1" stop-color="#d63638"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0v36" fill="none" stroke="#fff" stroke-opacity=".045"/>
+    </pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#07111a" flood-opacity=".28"/>
+    </filter>
+  </defs>
+  <rect width="1544" height="500" fill="url(#background)"/>
+  <rect width="1544" height="500" fill="url(#grid)"/>
+  <circle cx="1322" cy="242" r="290" fill="#d63638" opacity=".08"/>
+  <circle cx="1330" cy="246" r="212" fill="none" stroke="#fff" stroke-opacity=".08"/>
+  <circle cx="1330" cy="246" r="164" fill="none" stroke="#fff" stroke-opacity=".08"/>
+
+  <g transform="translate(82 84) scale(.65)">
+    <rect x="18" y="18" width="476" height="476" rx="112" fill="#f7fafb"/>
+    <path d="M104 146c0-18.8 15.2-34 34-34h236c18.8 0 34 15.2 34 34v31H104v-31Z" fill="#dfe7eb"/>
+    <circle cx="142" cy="145" r="8" fill="#d63638"/>
+    <circle cx="169" cy="145" r="8" fill="#e2a247"/>
+    <circle cx="196" cy="145" r="8" fill="#76a982"/>
+    <rect x="135" y="209" width="143" height="18" rx="9" fill="#c4d0d6"/>
+    <rect x="135" y="246" width="94" height="13" rx="6.5" fill="#dce4e8"/>
+    <rect x="135" y="276" width="122" height="13" rx="6.5" fill="#dce4e8"/>
+    <rect x="135" y="322" width="95" height="42" rx="12" fill="url(#coral)"/>
+    <path d="m160 343 11 10 20-23" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+    <circle cx="362" cy="353" r="72" fill="#17212b"/>
+    <circle cx="362" cy="353" r="48" fill="url(#coral)"/>
+    <path d="M362 328v28" stroke="#fff" stroke-linecap="round" stroke-width="10"/>
+    <circle cx="362" cy="373" r="5.5" fill="#fff"/>
+  </g>
+
+  <text x="424" y="176" fill="#ff938a" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="3.6">DEVELOPMENT MODE INDICATOR</text>
+  <text x="420" y="260" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="700" letter-spacing="-1.8">Know where you are.</text>
+  <text x="424" y="309" fill="#c4d0d6" font-family="Arial, Helvetica, sans-serif" font-size="24">A clear signal for every development environment.</text>
+
+  <g filter="url(#shadow)">
+    <rect x="1067" y="92" width="386" height="292" rx="18" fill="#f7fafb"/>
+    <rect x="1067" y="92" width="386" height="48" rx="18" fill="#dfe7eb"/>
+    <path d="M1067 122h386v18h-386z" fill="#dfe7eb"/>
+    <circle cx="1096" cy="116" r="6" fill="#d63638"/>
+    <circle cx="1117" cy="116" r="6" fill="#e2a247"/>
+    <circle cx="1138" cy="116" r="6" fill="#76a982"/>
+    <text x="1088" y="181" fill="#17212b" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">SITE ENVIRONMENT</text>
+    <rect x="1088" y="202" width="344" height="55" rx="10" fill="#fff" stroke="#d8e0e5"/>
+    <circle cx="1112" cy="229" r="7" fill="#d63638"/>
+    <text x="1130" y="235" fill="#17212b" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">Development</text>
+    <rect x="1088" y="270" width="344" height="42" rx="8" fill="#17212b"/>
+    <text x="1106" y="297" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing=".8">●  DEVELOPMENT SITE</text>
+    <rect x="1088" y="326" width="344" height="10" rx="5" fill="url(#coral)"/>
+  </g>
+
+  <text x="424" y="400" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="1.5">ADMIN BAR</text>
+  <text x="570" y="400" fill="#718391" font-family="Arial, Helvetica, sans-serif" font-size="18">•</text>
+  <text x="600" y="400" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="1.5">WATERMARK</text>
+  <text x="794" y="400" fill="#718391" font-family="Arial, Helvetica, sans-serif" font-size="18">•</text>
+  <text x="824" y="400" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="1.5">BORDER</text>
+</svg>

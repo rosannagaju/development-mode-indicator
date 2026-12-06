@@ -14,7 +14,9 @@ mkdir -p "$BUILD_DIR"
 
 cp "${SLUG}.php" readme.txt "$BUILD_DIR/"
 cp uninstall.php "$BUILD_DIR/"
-cp -R assets build includes src "$BUILD_DIR/"
+mkdir -p "$BUILD_DIR/assets"
+cp assets/runtime.css "$BUILD_DIR/assets/"
+cp -R build includes src "$BUILD_DIR/"
 
 if [[ -d languages ]]; then
 	cp -R languages "$BUILD_DIR/"
