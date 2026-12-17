@@ -1,16 +1,16 @@
 === Development Mode Indicator - A Developer Tool ===
 Contributors: roshnaga
-Tags: development, staging, testing, maintenance, developer tools
+Tags: development, staging, testing, maintenance, development mode indicator, development tool
 Requires at least: 6.4
-Requires PHP: 7.4
-Tested up to: 7.1
-Stable tag: 1.0.0
+Requires PHP: 8.2
+Tested up to: 7.2
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Make a WordPress environment visibly distinct from production.
 
-Requires WordPress 6.4 or later and PHP 7.4 or later.
+Requires WordPress 6.4 or later and PHP 8.2 or later.
 
 == Description ==
 
@@ -36,6 +36,9 @@ Choose an Admin Bar indicator, a fixed watermark, or a striped bottom border. Th
 This plugin does not collect or transmit personal data. Settings are stored in the site's WordPress options table and are only editable by users with the `manage_options` capability.
 
 == Changelog ==
+
+= 1.0.1 =
+* Updated plugin tags, tested WordPress version, and required PHP version.
 
 = 1.0.0 =
 * Initial release.
